@@ -1,11 +1,34 @@
-import { Link } from 'expo-router';
-import { StyleSheet, Text, View } from 'react-native';
+import { View,  StyleSheet, Pressable } from 'react-native';
+import { useState } from 'react';
+
+import ImageViewer from '@/components/ImageViewer';
+import Button from '@/components/Button';
 
 export default function Index() {
+  const [showAppOptions, setShowAppOptions] = useState<boolean>(false);
+
+  const pickImageAsync = async () => {
+    
+  };
+
   return (
     <View style={styles.container}>
-      <Text style={styles.text}>Home Screen</Text>
-      <Link href="/about" style={styles.button}>Go to about screen</Link>
+      <View style={styles.imageContainer}>
+        <Pressable onPress={() => {console.log('')}}>
+          <ImageViewer imgSource={require('@/assets/cameraimages/IMG_20251102_173816.jpg')} />
+        </Pressable>
+        <Pressable onPress={() => {console.log('')}}>
+          <ImageViewer imgSource={require('@/assets/cameraimages/IMG_20251102_173810.jpg')} />
+        </Pressable>
+      </View>
+      {showAppOptions ? (
+        <View />
+      ) : (
+        <View style={styles.footerContainer}>
+          <Button theme="primary" label="Choose a photo" onPress={pickImageAsync}/>
+          <Button label="Use this photo" onPress={() => setShowAppOptions(true)}/>
+        </View>
+      )}
     </View>
   );
 }
@@ -13,16 +36,16 @@ export default function Index() {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#7a3c4a',
+    backgroundColor: '#834343',
     alignItems: 'center',
-    justifyContent: 'center',
   },
-  text: {
-    color: '#fff',
+  imageContainer: {
+    flex: 1,
+    position: 'absolute',
+    //flexDirection: 'row',
   },
-  button: {
-    fontSize: 20,
-    textDecorationLine: 'underline',
-    color: '#fff',
+  footerContainer:{
+    flex: 1 / 3,
+    alignItems: 'center',
   },
 });
