@@ -1,34 +1,35 @@
-import { View,  StyleSheet, Pressable } from 'react-native';
-import { useState } from 'react';
-
+import { Text, View,  StyleSheet, Pressable } from 'react-native';
 import ImageViewer from '@/components/ImageViewer';
-import Button from '@/components/Button';
+
+const PlaceholderImage = require('@/assets/cameraimages/IMG_20251102_173816.jpg');
 
 export default function Index() {
-  const [showAppOptions, setShowAppOptions] = useState<boolean>(false);
-
-  const pickImageAsync = async () => {
-    
-  };
-
   return (
     <View style={styles.container}>
-      <View style={styles.imageContainer}>
-        <Pressable onPress={() => {console.log('')}}>
-          <ImageViewer imgSource={require('@/assets/cameraimages/IMG_20251102_173816.jpg')} />
-        </Pressable>
-        <Pressable onPress={() => {console.log('')}}>
-          <ImageViewer imgSource={require('@/assets/cameraimages/IMG_20251102_173810.jpg')} />
-        </Pressable>
-      </View>
-      {showAppOptions ? (
-        <View />
-      ) : (
-        <View style={styles.footerContainer}>
-          <Button theme="primary" label="Choose a photo" onPress={pickImageAsync}/>
-          <Button label="Use this photo" onPress={() => setShowAppOptions(true)}/>
+      <View style={[{flexDirection: 'column'}]}>
+        <View style={[{flexDirection: 'row'}]}>
+          <Pressable onPress={() => alert ('Project 1')}>
+            <ImageViewer imgSource={PlaceholderImage} />
+          </Pressable>
+          <Pressable onPress={() => alert ('Project 2')}>
+            <ImageViewer imgSource={PlaceholderImage} />
+          </Pressable>
+          <Pressable onPress={() => alert ('Project 3')}>
+            <ImageViewer imgSource={PlaceholderImage} />
+          </Pressable>
         </View>
-      )}
+        <View style={[{flexDirection: 'row'}]}>
+          <Pressable onPress={() => alert ('Project 4')}>
+            <ImageViewer imgSource={PlaceholderImage} />
+          </Pressable>
+          <Pressable onPress={() => alert ('Project 5')}>
+            <ImageViewer imgSource={PlaceholderImage} />
+          </Pressable>
+          <Pressable onPress={() => alert ('Project 6')}>
+            <ImageViewer imgSource={PlaceholderImage} />
+          </Pressable>
+        </View>
+      </View>
     </View>
   );
 }
@@ -36,16 +37,8 @@ export default function Index() {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#834343',
+    backgroundColor: '#25292e',
     alignItems: 'center',
-  },
-  imageContainer: {
-    flex: 1,
-    position: 'absolute',
-    //flexDirection: 'row',
-  },
-  footerContainer:{
-    flex: 1 / 3,
-    alignItems: 'center',
+    justifyContent: 'center',
   },
 });
